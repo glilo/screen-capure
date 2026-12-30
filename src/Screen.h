@@ -5,6 +5,8 @@
 #include <memory>
 #include "./screen_capture_thread.h"
 #include "./thread_safe_queue.h"
+#include "./packet_ptr.h"
+
 
 
 
@@ -16,7 +18,7 @@ private:
     std::string nameId;         // display de la pantalla
     std::string xPos;           // posición x de la pantalla
     std::string yPos;           // posición y de la pantalla
-    std::unique_ptr<ThreadSafeQueue<AVPacket>> queue;
+    std::unique_ptr<ThreadSafeQueue<PacketPtr>> queue;
     std::unique_ptr<ScreenCaptureThread> captureThread;
 
 

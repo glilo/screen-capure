@@ -51,7 +51,7 @@ void Screen::setName(const std::string& newName)
 void Screen::startCapture()
 {
     if (isCapturing) return;
-    queue = std::make_unique<ThreadSafeQueue<AVPacket>>();
+    queue = std::make_unique<ThreadSafeQueue<PacketPtr>>();
     captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get());
     captureThread->start();
     isCapturing = true;

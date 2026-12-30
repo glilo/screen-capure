@@ -7,6 +7,7 @@ extern "C" {
 #include <libavdevice/avdevice.h>
 }
 #include "src/thread_safe_queue.h"
+#include "./packet_ptr.h"
 
 
 class ScreenCaptureThread : public QThread {
@@ -18,13 +19,13 @@ private:
     std::string offset_y;
     bool capturing;
     AVFormatContext* formatContext = nullptr;
-    ThreadSafeQueue<AVPacket>* queue;
+    ThreadSafeQueue<PacketPtr>* queue;
 
 
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
         const std::string offset_x, const std::string offset_y, 
-        ThreadSafeQueue<AVPacket>* queue, QObject* parent = nullptr);
+        ThreadSafeQueue<PacketPtr>* queue, QObject* parent = nullptr);
     void stopCapture();
     void run() override;
 

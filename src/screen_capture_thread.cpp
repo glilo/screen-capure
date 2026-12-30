@@ -2,7 +2,7 @@
 
 
 ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,
-    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<AVPacket>* queue, QObject* parent)
+    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<PacketPtr>* queue, QObject* parent)
     : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), capturing(true) {}
 
 void ScreenCaptureThread::run() {
@@ -30,11 +30,10 @@ void ScreenCaptureThread::run() {
     }
 
     while (capturing) {
-        AVPacket packet;
-        if (av_read_frame(formatContext, &packet) >= 0) {
-            queue->push(packet);
+        PacketPtr packet(av_packet_alloc());
+        if (av_read_frame(formatContext, packet.get()) >= 0) {
+            queue->push(std::move(packet));
             qDebug() << "Frame capturado.";
-            //av_packet_unref(&packet);
         }
         else {
             qDebug() << "Error capturando frame.";
