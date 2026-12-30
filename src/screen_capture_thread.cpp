@@ -2,8 +2,8 @@
 
 
 ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,
-    const std::string offset_x, const std::string offset_y, QObject* parent) 
-    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), capturing(true) {}
+    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<AVPacket>* queue, QObject* parent)
+    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), capturing(true) {}
 
 void ScreenCaptureThread::run() {
     avdevice_register_all(); // Registrar dispositivos
@@ -32,8 +32,9 @@ void ScreenCaptureThread::run() {
     while (capturing) {
         AVPacket packet;
         if (av_read_frame(formatContext, &packet) >= 0) {
+            queue->push(packet);
             qDebug() << "Frame capturado.";
-            av_packet_unref(&packet);
+            //av_packet_unref(&packet);
         }
         else {
             qDebug() << "Error capturando frame.";

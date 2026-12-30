@@ -6,7 +6,8 @@
 
 // Constructor
 Screen::Screen(int id, const std::string& name, const std::string& resolution, const std::string& nameId, const std::string& xPos, const std::string& yPos)
-    : id(id), name(name), resolution(resolution), nameId(nameId), xPos(xPos), yPos(yPos) {}
+    : id(id), name(name), resolution(resolution), nameId(nameId), xPos(xPos), yPos(yPos) {
+}
 
 Screen::~Screen()
 {
@@ -50,7 +51,8 @@ void Screen::setName(const std::string& newName)
 void Screen::startCapture()
 {
     if (isCapturing) return;
-    captureThread = new ScreenCaptureThread(resolution, xPos, yPos);
+    queue = std::make_unique<ThreadSafeQueue<AVPacket>>();
+    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get());
     captureThread->start();
     isCapturing = true;
 }
@@ -58,13 +60,11 @@ void Screen::startCapture()
 void Screen::stopCapture()
 {
     if (captureThread) {
-        captureThread->stopCapture();
-        if (captureThread != nullptr) {
-            captureThread->wait();
-            delete captureThread;
-            captureThread = nullptr;
-        }
+        captureThread->stopCapture();  // 1. le pide que pare
+        captureThread->wait();         // 2. espera a que termine
+        captureThread.reset();         // 3. borra el hilo
     }
+    queue.reset();                     // 4. borra la cola
     isCapturing = false;
 }
 

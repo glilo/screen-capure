@@ -2,16 +2,32 @@
 #define SCREEN_H
 
 #include <string>
+#include <memory>
 #include "./screen_capture_thread.h"
+#include "./thread_safe_queue.h"
+
 
 
 class Screen {
+private:
+    int id;                     // Identificador único de la pantalla
+    std::string name;           // Modelo y display de la pantalla 
+    std::string resolution;     // Resolución de la pantalla
+    std::string nameId;         // display de la pantalla
+    std::string xPos;           // posición x de la pantalla
+    std::string yPos;           // posición y de la pantalla
+    std::unique_ptr<ThreadSafeQueue<AVPacket>> queue;
+    std::unique_ptr<ScreenCaptureThread> captureThread;
+
+
+
+
 public:
     bool isCapturing = false;
-    ScreenCaptureThread* captureThread = nullptr;
     // Constructor
     Screen(int id, const std::string& name, const std::string& resolution, const std::string& nameId, const std::string& xPos, const std::string& yPos);
     ~Screen();
+    Screen(Screen&&) noexcept = default;
 
     // Getters
     int getId() const;
@@ -27,18 +43,6 @@ public:
     void startCapture();
     void stopCapture();
 
-
-
-
-
-
-private:
-    int id;                     // Identificador único de la pantalla
-    std::string name;           // Modelo y display de la pantalla 
-    std::string resolution;     // Resolución de la pantalla
-    std::string nameId;         // display de la pantalla
-    std::string xPos;           // posición x de la pantalla
-    std::string yPos;           // posición y de la pantalla
 };
 
 #endif // SCREEN_H
