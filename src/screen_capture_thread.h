@@ -8,6 +8,7 @@ extern "C" {
 }
 #include "src/thread_safe_queue.h"
 #include "./packet_ptr.h"
+#include <atomic>
 
 
 class ScreenCaptureThread : public QThread {
