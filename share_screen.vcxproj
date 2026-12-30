@@ -72,7 +72,7 @@
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(SolutionDir)deps\ffmpeg-7.1\lib\$(PlataformShortName)\;$(SolutionDir)deps\ndi\lib\$(PlataformShortName)\</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(SolutionDir)deps\ffmpeg-7.1\lib\avcodec.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avdevice.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avfilter.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avformat.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avutil.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swresample.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swscale.lib;$(SolutionDir)deps\ndi\lib\x64\Processing.NDI.Lib.UWP.x64.lib;$(SolutionDir)deps\ndi\lib\x64\Processing.NDI.Lib.x64.lib;$(SolutionDir)deps\ndi\lib\x86\Processing.NDI.Lib.UWP.x86.lib;$(SolutionDir)deps\ndi\lib\x86\Processing.NDI.Lib.x86.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(SolutionDir)deps\ffmpeg-7.1\lib\avcodec.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avdevice.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avfilter.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avformat.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avutil.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swresample.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swscale.lib;$(SolutionDir)deps\ndi\lib\x64\Processing.NDI.Lib.x64.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
@@ -107,6 +107,7 @@
     <ClCompile Include="src\app_controller.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\NDIController.cpp" />
+    <ClCompile Include="src\NDISenderThread.cpp" />
     <ClCompile Include="src\NDISource.cpp" />
     <ClCompile Include="src\Screen.cpp" />
     <ClCompile Include="src\screen_capture_thread.cpp" />
@@ -121,6 +122,7 @@
   <ItemGroup>
     <ClInclude Include="src\app_controller.h" />
     <ClInclude Include="src\NDIController.h" />
+    <ClInclude Include="src\NDISenderThread.h" />
     <ClInclude Include="src\NDISource.h" />
     <ClInclude Include="src\packet_ptr.h" />
     <ClInclude Include="src\Screen.h" />

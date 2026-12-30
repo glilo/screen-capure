@@ -1,25 +1,15 @@
+#pragma once
 #include <QThread>
-#include <QDebug>
-extern "C" {
-#include <libavformat/avformat.h>
-#include <libavcodec/avcodec.h>
-#include <libavutil/avutil.h>
-#include <libavdevice/avdevice.h>
-}
+#include <string>
 #include "./thread_safe_queue.h"
+#include "./packet_ptr.h"
 
 class NDISenderThread : public QThread {
-    Q_OBJECT
-
 private:
-    bool running;
-    AVFormatContext* formatContext = nullptr;
-    ThreadSafeQueue* queue;
-
+    std::string sourceName;
+    ThreadSafeQueue<PacketPtr>* queue;
 
 public:
-    explicit NDISenderThread(ThreadSafeQueue* queue, QObject* parent = nullptr);
-    void stopProcessing();
+    NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue);
     void run() override;
-
 };
