@@ -17,7 +17,7 @@ private:
     std::string videoSize;
     std::string offset_x;
     std::string offset_y;
-    bool capturing;
+    std::atomic<bool> capturing;
     AVFormatContext* formatContext = nullptr;
     ThreadSafeQueue<PacketPtr>* queue;
 
