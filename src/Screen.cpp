@@ -52,8 +52,10 @@ void Screen::startCapture()
 {
     if (isCapturing) return;
     queue = std::make_unique<ThreadSafeQueue<PacketPtr>>();
+    senderThread = std::make_unique<NDISenderThread>(name, queue.get());
     captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get());
     captureThread->start();
+    senderThread->start();
     isCapturing = true;
 }
 
@@ -63,6 +65,11 @@ void Screen::stopCapture()
         captureThread->stopCapture();  // 1. le pide que pare
         captureThread->wait();         // 2. espera a que termine
         captureThread.reset();         // 3. borra el hilo
+    }
+    if (senderThread) {
+        queue->close();
+        senderThread->wait();         // 2. espera a que termine
+        senderThread.reset();         // 3. borra el hilo
     }
     queue.reset();                     // 4. borra la cola
     isCapturing = false;

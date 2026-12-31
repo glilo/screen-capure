@@ -6,6 +6,7 @@
 #include "./screen_capture_thread.h"
 #include "./thread_safe_queue.h"
 #include "./packet_ptr.h"
+#include "./NDISenderThread.h"
 
 
 
@@ -20,6 +21,9 @@ private:
     std::string yPos;           // posición y de la pantalla
     std::unique_ptr<ThreadSafeQueue<PacketPtr>> queue;
     std::unique_ptr<ScreenCaptureThread> captureThread;
+    std::unique_ptr<NDISenderThread> senderThread;
+
+
 
 
 

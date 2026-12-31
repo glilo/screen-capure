@@ -11,14 +11,19 @@
 #include <QDebug>
 #include "app_controller.h"
 
+#include <Processing.NDI.Lib.h>
 
+struct NdiRuntime {
+    NdiRuntime() { NDIlib_initialize(); }
+    ~NdiRuntime() { NDIlib_destroy(); }
+};
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
 
 
 
-    
+    NdiRuntime ndi;
 
     AppController controller;
     controller.run();
