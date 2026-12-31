@@ -23,6 +23,8 @@ private:
     ThreadSafeQueue<PacketPtr>* queue;
     int fps;
 
+    bool openCapture();
+
 
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
