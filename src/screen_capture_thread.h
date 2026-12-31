@@ -21,12 +21,13 @@ private:
     std::atomic<bool> capturing;
     AVFormatContext* formatContext = nullptr;
     ThreadSafeQueue<PacketPtr>* queue;
+    int fps;
 
 
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
         const std::string offset_x, const std::string offset_y, 
-        ThreadSafeQueue<PacketPtr>* queue, QObject* parent = nullptr);
+        ThreadSafeQueue<PacketPtr>* queue, int fps, QObject* parent = nullptr);
     void stopCapture();
     void run() override;
 

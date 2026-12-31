@@ -22,6 +22,7 @@ private:
     std::unique_ptr<ThreadSafeQueue<PacketPtr>> queue;
     std::unique_ptr<ScreenCaptureThread> captureThread;
     std::unique_ptr<NDISenderThread> senderThread;
+    int fps = 25;
 
 
 

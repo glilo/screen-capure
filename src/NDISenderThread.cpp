@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <Processing.NDI.Lib.h>
 
-NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue)
-    : sourceName(sourceName), queue(queue) {
+NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps)
+    : sourceName(sourceName), queue(queue), fps(fps) {
 }
 
 void NDISenderThread::run()
@@ -18,8 +18,14 @@ void NDISenderThread::run()
         return;
     }
 
-    PacketPtr packet;
-    while (queue->pop(packet)) {
+    const std::chrono::milliseconds maxWait(1500 / fps);    // frame y medio
+    PacketPtr packet;    // guarda siempre el ultimo frame valido
+    while (true) {
+        PopResult result = queue->popFor(packet, maxWait);
+        if (result == PopResult::Closed) break;
+        if (!packet) continue;    // aun no ha llegado ninguno
+        if (result == PopResult::Timeout) qDebug() << "Repito el ultimo frame.";
+
         // 2. Leer las cabeceras del BMP
         auto* file = reinterpret_cast<BITMAPFILEHEADER*>(packet->data);
         auto* info = reinterpret_cast<BITMAPINFOHEADER*>(packet->data + sizeof(BITMAPFILEHEADER));
@@ -29,7 +35,7 @@ void NDISenderThread::run()
         frame.xres = info->biWidth;
         frame.yres = std::abs(info->biHeight);
         frame.FourCC = NDIlib_FourCC_video_type_BGRX;
-        frame.frame_rate_N = 25;
+        frame.frame_rate_N = fps;
         frame.frame_rate_D = 1;
         frame.line_stride_in_bytes = info->biWidth * 4;    // bytes por fila
         frame.p_data = packet->data + file->bfOffBits;     // salta la cabecera

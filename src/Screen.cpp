@@ -52,8 +52,8 @@ void Screen::startCapture()
 {
     if (isCapturing) return;
     queue = std::make_unique<ThreadSafeQueue<PacketPtr>>();
-    senderThread = std::make_unique<NDISenderThread>(name, queue.get());
-    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get());
+    senderThread = std::make_unique<NDISenderThread>(name, queue.get(), fps);
+    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get(), fps);
     captureThread->start();
     senderThread->start();
     isCapturing = true;

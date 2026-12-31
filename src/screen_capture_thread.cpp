@@ -2,8 +2,8 @@
 
 
 ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,
-    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<PacketPtr>* queue, QObject* parent)
-    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), capturing(true) {}
+    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<PacketPtr>* queue, int fps, QObject* parent)
+    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), fps(fps), capturing(true) {}
 
 void ScreenCaptureThread::run() {
     avdevice_register_all(); // Registrar dispositivos
@@ -15,7 +15,7 @@ void ScreenCaptureThread::run() {
     }
 
     AVDictionary* options = nullptr;
-    av_dict_set(&options, "framerate", "25", 0);
+    av_dict_set(&options, "framerate", std::to_string(fps).c_str(), 0);
     av_dict_set(&options, "video_size", videoSize.c_str(), 0);
     av_dict_set(&options, "offset_x", offset_x.c_str(), 0);
     av_dict_set(&options, "offset_y", offset_y.c_str(), 0);

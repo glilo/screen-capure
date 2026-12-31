@@ -8,8 +8,9 @@ class NDISenderThread : public QThread {
 private:
     std::string sourceName;
     ThreadSafeQueue<PacketPtr>* queue;
+    int fps;
 
 public:
-    NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue);
+    NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps);
     void run() override;
 };

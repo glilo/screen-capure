@@ -4,7 +4,9 @@
 #include <queue>
 #include <mutex>
 #include <condition_variable>
+#include <chrono>
 
+enum class PopResult { Frame, Timeout, Closed };
 
 template<typename T>
 class ThreadSafeQueue {
@@ -28,14 +30,15 @@ public:
         cv.notify_one();
     }
 
-    bool pop(T& item) {
+    PopResult popFor(T& item, std::chrono::milliseconds timeout) {
         std::unique_lock<std::mutex> lock(mutex);
-        cv.wait(lock, [this] { return !queue.empty() || closed; });
-        if (closed) return false;
+        bool ready = cv.wait_for(lock, timeout, [this] { return !queue.empty() || closed; });
+        if (closed) return PopResult::Closed;
+        if (!ready) return PopResult::Timeout;    // item conserva el frame anterior
 
         item = std::move(queue.front());
         queue.pop();
-        return true;
+        return PopResult::Frame;
     }
 
     void close() {
