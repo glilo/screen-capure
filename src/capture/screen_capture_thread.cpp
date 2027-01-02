@@ -1,23 +1,16 @@
 #include "capture/screen_capture_thread.h"
 #include <chrono>
-#include <format>
 
 using Clock = std::chrono::steady_clock;
 
 // Tiempo sin imagen a partir del cual se considera un error
 static constexpr std::chrono::seconds ERROR_AFTER(3);
 
-// Hora local actual, por ejemplo "12:36:14"
-static std::string currentTimeText() {
-    const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
-    return std::format("{:%H:%M:%S}", std::chrono::current_zone()->to_local(now));
-}
-
 
 ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,
     const std::string offset_x, const std::string offset_y, ThreadSafeQueue<PacketPtr>* queue, int fps,
-    CaptureStateCallback onState, QObject* parent)
-    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), fps(fps), onState(std::move(onState)), capturing(true) {}
+    StatusCallback onStatus, QObject* parent)
+    : videoSize(videoSize), offset_x(offset_x), offset_y(offset_y), QThread(parent), queue(queue), fps(fps), onStatus(std::move(onStatus)), capturing(true) {}
 
 bool ScreenCaptureThread::openCapture() {
     const AVInputFormat* inputFormat = av_find_input_format("gdigrab"); // Usar GDIgrab en Windows
@@ -45,17 +38,17 @@ bool ScreenCaptureThread::openCapture() {
 }
 
 // Avisa solo cuando el estado cambia, no en cada frame
-void ScreenCaptureThread::setState(CaptureState newState, const std::string& message) {
-    if (newState == state) return;
-    state = newState;
-    if (onState) onState(newState, message);
+void ScreenCaptureThread::setState(CaptureState state, CaptureError error) {
+    if (state == status.state) return;
+    status.state = state;
+    status.error = error;
+    if (onStatus) onStatus(status);
 }
 
 void ScreenCaptureThread::run() {
     avdevice_register_all(); // Registrar dispositivos
 
     auto lastFrame = Clock::now();       // cuando llego el ultimo frame
-    std::string lostAt;                  // hora del corte (vacia si nunca hubo imagen)
 
     while (capturing) {                  // bucle de fuera: (re)conectar
         if (openCapture()) {
@@ -67,24 +60,16 @@ void ScreenCaptureThread::run() {
                 }
                 queue->push(std::move(packet));
                 lastFrame = Clock::now();
-                setState(CaptureState::Streaming, "");
+                setState(CaptureState::Streaming);
             }
             avformat_close_input(&formatContext);
         }
         if (!capturing) break;
 
         // Si llega aqui es que no hay imagen: corte breve o error
-        if (state == CaptureState::Streaming) lostAt = currentTimeText();
-        if (Clock::now() - lastFrame < ERROR_AFTER) {
-            setState(CaptureState::Connecting, "Reconectando...");
-        }
-        else if (!lostAt.empty()) {
-            setState(CaptureState::Error, "Sin captura desde las " + lostAt
-                + ". El receptor ve la ultima imagen");
-        }
-        else {
-            setState(CaptureState::Error, "No llega imagen de la pantalla. Reintentando...");
-        }
+        if (status.state == CaptureState::Streaming) status.lostAt = std::chrono::system_clock::now();
+        if (Clock::now() - lastFrame < ERROR_AFTER) setState(CaptureState::Connecting);
+        else setState(CaptureState::Error, CaptureError::NoImage);
         msleep(500);                     // espera antes de reintentar
     }
 }

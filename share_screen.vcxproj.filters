@@ -61,6 +61,15 @@
     <ClCompile Include="src\ui\share_screen.cpp">
       <Filter>ui</Filter>
     </ClCompile>
+    <ClCompile Include="src\ui\source_menu.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\state_look.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\tray_icon.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\tray_menu.cpp">
       <Filter>ui</Filter>
     </ClCompile>
@@ -107,6 +116,15 @@
     </ClInclude>
     <ClInclude Include="src\common\thread_safe_queue.h">
       <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\source_menu.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\state_look.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\tray_icon.h">
+      <Filter>ui</Filter>
     </ClInclude>
     <ClInclude Include="src\common\capture_state.h">
       <Filter>common</Filter>

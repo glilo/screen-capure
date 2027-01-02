@@ -3,15 +3,27 @@
 #include <QMetaObject>
 
 AppController::AppController() {
-    trayMenu = std::make_unique <TrayMenu>();
     // Unico punto que une el controlador con Qt: como ejecutar algo en el hilo principal
     screenController = std::make_unique<ScreenController>([](std::function<void()> task) {
         QMetaObject::invokeMethod(qApp, std::move(task), Qt::QueuedConnection);
     });
+    trayMenu = std::make_unique<TrayMenu>(screenController.get(), [this]() { refreshScreens(); });
+    trayIcon = std::make_unique<TrayIcon>(trayMenu.get());
+
+    screenController->setOnStatusChanged([this](int screenId) {
+        trayMenu->updateSource(screenId);
+        trayIcon->updateStatus(*screenController);
+    });
 }
 
 void AppController::run() {
-    // Detectar pantallas y construir el menú
+    refreshScreens();
+}
+
+// Detectar pantallas y construir el menú
+void AppController::refreshScreens() {
+    screenController->stopAllCaptures();
     screenController->detectScreens();
-    trayMenu->buildMenu(screenController.get());
+    trayMenu->buildMenu();
+    trayIcon->updateStatus(*screenController);
 }

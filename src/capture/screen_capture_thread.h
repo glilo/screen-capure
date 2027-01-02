@@ -10,10 +10,15 @@ extern "C" {
 #include "common/packet_ptr.h"
 #include "common/capture_state.h"
 #include <atomic>
+#include <functional>
 
 
 class ScreenCaptureThread : public QThread {
     Q_OBJECT
+
+public:
+    // Se llama desde este hilo, no desde el principal
+    using StatusCallback = std::function<void(const CaptureStatus& status)>;
 
 private:
     std::string videoSize;
@@ -23,19 +28,19 @@ private:
     AVFormatContext* formatContext = nullptr;
     ThreadSafeQueue<PacketPtr>* queue;
     int fps;
-    CaptureStateCallback onState;
+    StatusCallback onStatus;
 
-    CaptureState state = CaptureState::Connecting;   // solo lo usa este hilo
+    CaptureStatus status{ CaptureState::Connecting };   // solo lo usa este hilo
 
     bool openCapture();
-    void setState(CaptureState newState, const std::string& message);
+    void setState(CaptureState state, CaptureError error = CaptureError::None);
 
 
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
         const std::string offset_x, const std::string offset_y, 
         ThreadSafeQueue<PacketPtr>* queue, int fps,
-        CaptureStateCallback onState, QObject* parent = nullptr);
+        StatusCallback onStatus, QObject* parent = nullptr);
     void stopCapture();
     void run() override;
 

@@ -115,6 +115,9 @@
     <ClCompile Include="src\screen\screen_detector\screen_detector_windows.cpp" />
     <ClCompile Include="src\screen\screen_manager.cpp" />
     <ClCompile Include="src\ui\share_screen.cpp" />
+    <ClCompile Include="src\ui\source_menu.cpp" />
+    <ClCompile Include="src\ui\state_look.cpp" />
+    <ClCompile Include="src\ui\tray_icon.cpp" />
     <ClCompile Include="src\ui\tray_menu.cpp" />
     <QtRcc Include="src\ui\share_screen.qrc" />
     <QtUic Include="src\ui\share_screen.ui" />
@@ -133,6 +136,9 @@
     <ClInclude Include="src\screen\screen_detector\screen_detector.h" />
     <ClInclude Include="src\screen\screen_manager.h" />
     <QtMoc Include="src\ui\share_screen.h" />
+    <ClInclude Include="src\ui\source_menu.h" />
+    <ClInclude Include="src\ui\state_look.h" />
+    <ClInclude Include="src\ui\tray_icon.h" />
     <QtMoc Include="src\ui\tray_menu.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

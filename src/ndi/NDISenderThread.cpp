@@ -5,7 +5,7 @@
 #include <Processing.NDI.Lib.h>
 
 NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps,
-    SenderFailedCallback onFailed)
+    FailedCallback onFailed)
     : sourceName(sourceName), queue(queue), fps(fps), onFailed(std::move(onFailed)) {
 }
 
@@ -16,7 +16,7 @@ void NDISenderThread::run()
     NDIlib_send_instance_t sender = NDIlib_send_create(&config);
     if (!sender) {
         qDebug() << "No se pudo crear el emisor NDI.";
-        if (onFailed) onFailed("No se pudo crear el emisor NDI");
+        if (onFailed) onFailed();
         return;
     }
 
