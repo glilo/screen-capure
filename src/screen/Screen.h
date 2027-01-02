@@ -49,7 +49,8 @@ public:
 
     // Los avisos llegan desde los hilos de captura y envio, no desde el principal
     void startCapture(ScreenCaptureThread::StatusCallback onCaptureStatus,
-        NDISenderThread::FailedCallback onSenderFailed);
+        NDISenderThread::FailedCallback onSenderFailed,
+        NDISenderThread::TallyCallback onTally);
     void stopCapture();
 
 };

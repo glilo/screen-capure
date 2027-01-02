@@ -23,7 +23,7 @@ void ScreenController::startScreenCapture(int screenId)
 
 	// Cada Start lleva un numero para descartar avisos atrasados de uno anterior
 	const int session = ++lastSession;
-	tracking[screenId] = { CaptureStatus{ CaptureState::Connecting }, session };
+	tracking[screenId] = { CaptureStatus{ CaptureState::Connecting }, Tally::None, session };
 
 	// Estas funciones se ejecutan en los hilos: solo pasan el aviso al principal
 	screens[screenId].startCapture(
@@ -33,6 +33,9 @@ void ScreenController::startScreenCapture(int screenId)
 		[this, screenId, session]() {
 			const CaptureStatus failed{ CaptureState::Error, CaptureError::NdiSender };
 			runInMainThread([this, screenId, session, failed]() { updateStatus(screenId, session, failed); });
+		},
+		[this, screenId, session](Tally tally) {
+			runInMainThread([this, screenId, session, tally]() { updateTally(screenId, session, tally); });
 		});
 	notifyStatusChanged(screenId);
 }
@@ -73,20 +76,45 @@ CaptureState ScreenController::getOverallState() const
 	return overall;
 }
 
+Tally ScreenController::getTally(int screenId) const
+{
+	return isValid(screenId) ? tracking[screenId].tally : Tally::None;
+}
+
+Tally ScreenController::getOverallTally() const
+{
+	Tally overall = Tally::None;
+	for (const auto& entry : tracking) overall = std::max(overall, entry.tally);
+	return overall;
+}
+
 bool ScreenController::isValid(int screenId) const
 {
 	return screenId >= 0 && screenId < static_cast<int>(screens.size());
 }
 
+bool ScreenController::isCurrent(int screenId, int session) const
+{
+	return isValid(screenId) && tracking[screenId].session == session;
+}
+
 void ScreenController::updateStatus(int screenId, int session, const CaptureStatus& status)
 {
-	if (!isValid(screenId) || tracking[screenId].session != session) return;   // aviso atrasado
+	if (!isCurrent(screenId, session)) return;
 
 	// Si NDI fallo no se envia nada: que siga llegando captura no lo arregla
 	CaptureStatus& current = tracking[screenId].status;
 	if (current.error == CaptureError::NdiSender) return;
 
 	current = status;
+	notifyStatusChanged(screenId);
+}
+
+void ScreenController::updateTally(int screenId, int session, Tally tally)
+{
+	if (!isCurrent(screenId, session)) return;
+
+	tracking[screenId].tally = tally;
 	notifyStatusChanged(screenId);
 }
 

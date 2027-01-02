@@ -7,6 +7,9 @@ SourceMenu::SourceMenu(const Screen& screen, ScreenController* controller, QWidg
     QAction* resolutionAction = addAction(QString::fromStdString("Resolution: " + screen.getResolution()));
     resolutionAction->setEnabled(false);
 
+    tallyAction = addAction("");
+    tallyAction->setEnabled(false);
+
     messageAction = addAction("");
     messageAction->setEnabled(false);
 
@@ -16,14 +19,24 @@ SourceMenu::SourceMenu(const Screen& screen, ScreenController* controller, QWidg
     updateStatus();
 }
 
+static void showIfAny(QAction* action, const QString& text) {
+    action->setText(text);
+    action->setVisible(!text.isEmpty());
+}
+
+static QString startStopText(CaptureState state, Tally tally) {
+    if (state == CaptureState::Stopped) return "Start";
+    return tally == Tally::Program ? QStringLiteral("Stop (est\u00E1 en el aire)") : "Stop";
+}
+
 void SourceMenu::updateStatus() {
     const CaptureStatus status = controller->getStatus(screenId);
-    const QString message = statusMessage(status);
+    const Tally tally = controller->getTally(screenId);
 
-    setIcon(stateIcon(status.state));
-    messageAction->setText(message);
-    messageAction->setVisible(!message.isEmpty());
-    startStopAction->setText(status.state == CaptureState::Stopped ? "Start" : "Stop");
+    setIcon(sourceIcon(status.state, tally));
+    showIfAny(tallyAction, tallyText(tally));
+    showIfAny(messageAction, statusMessage(status));
+    startStopAction->setText(startStopText(status.state, tally));
 }
 
 void SourceMenu::toggleCapture() {

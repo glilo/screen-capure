@@ -132,6 +132,9 @@
     <ClInclude Include="src\common\packet_ptr.h">
       <Filter>common</Filter>
     </ClInclude>
+    <ClInclude Include="src\common\tally.h">
+      <Filter>common</Filter>
+    </ClInclude>
     <ClInclude Include="src\ndi\NDISenderThread.h">
       <Filter>ndi</Filter>
     </ClInclude>

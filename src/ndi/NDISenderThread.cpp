@@ -5,8 +5,18 @@
 #include <Processing.NDI.Lib.h>
 
 NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps,
-    FailedCallback onFailed)
-    : sourceName(sourceName), queue(queue), fps(fps), onFailed(std::move(onFailed)) {
+    FailedCallback onFailed, TallyCallback onTally)
+    : sourceName(sourceName), queue(queue), fps(fps), onFailed(std::move(onFailed)),
+    onTally(std::move(onTally)) {
+}
+
+// Lo que dice el receptor ahora mismo, sin esperar
+static Tally readTally(NDIlib_send_instance_t sender) {
+    NDIlib_tally_t tally;
+    NDIlib_send_get_tally(sender, &tally, 0);
+    if (tally.on_program) return Tally::Program;
+    if (tally.on_preview) return Tally::Preview;
+    return Tally::None;
 }
 
 void NDISenderThread::run()
@@ -22,9 +32,17 @@ void NDISenderThread::run()
 
     const std::chrono::milliseconds maxWait(1500 / fps);    // frame y medio
     PacketPtr packet;    // guarda siempre el ultimo frame valido
+    Tally lastTally = Tally::None;
     while (true) {
         PopResult result = queue->popFor(packet, maxWait);
         if (result == PopResult::Closed) break;
+
+        const Tally tally = readTally(sender);
+        if (tally != lastTally) {
+            lastTally = tally;
+            if (onTally) onTally(tally);
+        }
+
         if (!packet) continue;    // aun no ha llegado ninguno
         if (result == PopResult::Timeout) qDebug() << "Repito el ultimo frame.";
 

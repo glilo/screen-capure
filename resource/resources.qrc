@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>img/tray.ico</file>
+        <file>img/tray_on_air.ico</file>
     </qresource>
 </RCC>

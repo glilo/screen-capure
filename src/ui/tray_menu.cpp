@@ -22,12 +22,14 @@ void TrayMenu::buildMenu() {
 void TrayMenu::updateSource(int screenId) {
     if (screenId < 0 || screenId >= static_cast<int>(sources.size())) return;
     sources[screenId]->updateStatus();
+    updateRefreshAction();
 }
 
 void TrayMenu::clearMenu() {
     for (auto* source : sources) source->deleteLater();
     sources.clear();
     clear();
+    refreshAction = nullptr;   // lo ha borrado clear()
 }
 
 void TrayMenu::createQuitAction() {
@@ -38,7 +40,15 @@ void TrayMenu::createQuitAction() {
 }
 
 void TrayMenu::createRefreshAction() {
-    QAction* refreshAction = new QAction("Refresh", this);
+    refreshAction = new QAction(this);
     connect(refreshAction, &QAction::triggered, this, [this]() { onRefresh(); });
     addAction(refreshAction);
+    updateRefreshAction();
+}
+
+// Refresh para todas las capturas: se bloquea mientras haya alguna en el aire
+void TrayMenu::updateRefreshAction() {
+    const bool onAir = controller->getOverallTally() == Tally::Program;
+    refreshAction->setEnabled(!onAir);
+    refreshAction->setText(onAir ? "Refresh (hay una fuente en el aire)" : "Refresh");
 }

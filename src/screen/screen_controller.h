@@ -4,6 +4,7 @@
 #include "screen/Screen.h"
 #include "screen/screen_manager.h"
 #include "common/capture_state.h"
+#include "common/tally.h"
 
 class ScreenController
 {
@@ -14,7 +15,7 @@ public:
 
 	explicit ScreenController(MainThreadRunner runInMainThread);
 
-	// callback se llama siempre en el hilo principal. Solo hay uno: el ultimo sustituye al anterior
+	// Avisa de cambios de estado o de tally, siempre en el hilo principal. Solo hay uno: el ultimo sustituye al anterior
 	void setOnStatusChanged(StatusChangedCallback callback);
 
 	void detectScreens();
@@ -25,10 +26,13 @@ public:
 	const std::vector<Screen>& getScreens() const;
 	CaptureStatus getStatus(int screenId) const;
 	CaptureState getOverallState() const;   // el mas grave de todas las pantallas
+	Tally getTally(int screenId) const;
+	Tally getOverallTally() const;          // el mas importante de todas las pantallas
 
 private:
 	struct Tracking {
 		CaptureStatus status;
+		Tally tally = Tally::None;
 		int session = 0;   // numero de Start; 0 si esta parada
 	};
 
@@ -39,6 +43,8 @@ private:
 	int lastSession = 0;
 
 	bool isValid(int screenId) const;
+	bool isCurrent(int screenId, int session) const;   // falso si el aviso es de un Start anterior
 	void updateStatus(int screenId, int session, const CaptureStatus& status);
+	void updateTally(int screenId, int session, Tally tally);
 	void notifyStatusChanged(int screenId);
 };
