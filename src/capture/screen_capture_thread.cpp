@@ -24,7 +24,6 @@ bool ScreenCaptureThread::openCapture() {
     av_dict_set(&options, "video_size", videoSize.c_str(), 0);
     av_dict_set(&options, "offset_x", offset_x.c_str(), 0);
     av_dict_set(&options, "offset_y", offset_y.c_str(), 0);
-    av_dict_set(&options, "show_region", "1", 0);
     std::string screenNames = "desktop";
     int ret = avformat_open_input(&formatContext, screenNames.c_str(), inputFormat, &options);
     av_dict_free(&options); // libera las opciones que no se hayan usado
