@@ -135,6 +135,9 @@
     <ClInclude Include="src\common\tally.h">
       <Filter>common</Filter>
     </ClInclude>
+    <ClInclude Include="src\common\video_frame.h">
+      <Filter>common</Filter>
+    </ClInclude>
     <ClInclude Include="src\ndi\NDISenderThread.h">
       <Filter>ndi</Filter>
     </ClInclude>

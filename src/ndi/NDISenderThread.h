@@ -3,8 +3,8 @@
 #include <string>
 #include <functional>
 #include "common/thread_safe_queue.h"
-#include "common/packet_ptr.h"
 #include "common/tally.h"
+#include "common/video_frame.h"
 
 class NDISenderThread : public QThread {
 public:
@@ -14,13 +14,13 @@ public:
 
 private:
     std::string sourceName;
-    ThreadSafeQueue<PacketPtr>* queue;
+    ThreadSafeQueue<VideoFrame>* queue;
     int fps;
     FailedCallback onFailed;
     TallyCallback onTally;
 
 public:
-    NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps,
+    NDISenderThread(const std::string& sourceName, ThreadSafeQueue<VideoFrame>* queue, int fps,
         FailedCallback onFailed, TallyCallback onTally);
     void run() override;
 };

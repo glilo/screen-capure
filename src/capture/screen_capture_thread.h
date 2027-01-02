@@ -7,7 +7,7 @@ extern "C" {
 #include <libavdevice/avdevice.h>
 }
 #include "common/thread_safe_queue.h"
-#include "common/packet_ptr.h"
+#include "common/video_frame.h"
 #include "common/capture_state.h"
 #include <atomic>
 #include <functional>
@@ -26,7 +26,7 @@ private:
     std::string offset_y;
     std::atomic<bool> capturing;
     AVFormatContext* formatContext = nullptr;
-    ThreadSafeQueue<PacketPtr>* queue;
+    ThreadSafeQueue<VideoFrame>* queue;
     int fps;
     StatusCallback onStatus;
 
@@ -39,7 +39,7 @@ private:
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
         const std::string offset_x, const std::string offset_y, 
-        ThreadSafeQueue<PacketPtr>* queue, int fps,
+        ThreadSafeQueue<VideoFrame>* queue, int fps,
         StatusCallback onStatus, QObject* parent = nullptr);
     void stopCapture();
     void run() override;

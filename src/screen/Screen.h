@@ -5,7 +5,7 @@
 #include <memory>
 #include "capture/screen_capture_thread.h"
 #include "common/thread_safe_queue.h"
-#include "common/packet_ptr.h"
+#include "common/video_frame.h"
 #include "ndi/NDISenderThread.h"
 
 
@@ -19,7 +19,7 @@ private:
     std::string nameId;         // display de la pantalla
     std::string xPos;           // posición x de la pantalla
     std::string yPos;           // posición y de la pantalla
-    std::unique_ptr<ThreadSafeQueue<PacketPtr>> queue;
+    std::unique_ptr<ThreadSafeQueue<VideoFrame>> queue;
     std::unique_ptr<ScreenCaptureThread> captureThread;
     std::unique_ptr<NDISenderThread> senderThread;
     int fps = 25;

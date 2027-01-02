@@ -1,10 +1,8 @@
 #include "ndi/NDISenderThread.h"
 #include <QDebug>
-#include <cstdlib>
-#include <windows.h>
 #include <Processing.NDI.Lib.h>
 
-NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<PacketPtr>* queue, int fps,
+NDISenderThread::NDISenderThread(const std::string& sourceName, ThreadSafeQueue<VideoFrame>* queue, int fps,
     FailedCallback onFailed, TallyCallback onTally)
     : sourceName(sourceName), queue(queue), fps(fps), onFailed(std::move(onFailed)),
     onTally(std::move(onTally)) {
@@ -31,10 +29,10 @@ void NDISenderThread::run()
     }
 
     const std::chrono::milliseconds maxWait(1500 / fps);    // frame y medio
-    PacketPtr packet;    // guarda siempre el ultimo frame valido
+    VideoFrame image;    // guarda siempre el ultimo frame valido
     Tally lastTally = Tally::None;
     while (true) {
-        PopResult result = queue->popFor(packet, maxWait);
+        PopResult result = queue->popFor(image, maxWait);
         if (result == PopResult::Closed) break;
 
         const Tally tally = readTally(sender);
@@ -43,24 +41,20 @@ void NDISenderThread::run()
             if (onTally) onTally(tally);
         }
 
-        if (!packet) continue;    // aun no ha llegado ninguno
+        if (image.isEmpty()) continue;    // aun no ha llegado ninguno
         if (result == PopResult::Timeout) qDebug() << "Repito el ultimo frame.";
 
-        // 2. Leer las cabeceras del BMP
-        auto* file = reinterpret_cast<BITMAPFILEHEADER*>(packet->data);
-        auto* info = reinterpret_cast<BITMAPINFOHEADER*>(packet->data + sizeof(BITMAPFILEHEADER));
-
-        // 3. Describir el frame
+        // 2. Describir el frame para NDI
         NDIlib_video_frame_v2_t frame;
-        frame.xres = info->biWidth;
-        frame.yres = std::abs(info->biHeight);
+        frame.xres = image.width;
+        frame.yres = image.height;
         frame.FourCC = NDIlib_FourCC_video_type_BGRX;
         frame.frame_rate_N = fps;
         frame.frame_rate_D = 1;
-        frame.line_stride_in_bytes = info->biWidth * 4;    // bytes por fila
-        frame.p_data = packet->data + file->bfOffBits;     // salta la cabecera
+        frame.line_stride_in_bytes = image.stride;
+        frame.p_data = const_cast<uint8_t*>(image.pixels);    // NDI lo pide sin const, pero solo lee
 
-        // 4. Enviar
+        // 3. Enviar
         NDIlib_send_send_video_v2(sender, &frame);
     }
 

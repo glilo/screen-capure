@@ -128,6 +128,7 @@
     <ClInclude Include="src\common\capture_state.h" />
     <ClInclude Include="src\common\packet_ptr.h" />
     <ClInclude Include="src\common\tally.h" />
+    <ClInclude Include="src\common\video_frame.h" />
     <ClInclude Include="src\screen\Screen.h" />
     <ClInclude Include="src\common\thread_safe_queue.h" />
     <QtMoc Include="src\capture\screen_capture_thread.h" />

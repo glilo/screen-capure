@@ -53,7 +53,7 @@ void Screen::startCapture(ScreenCaptureThread::StatusCallback onCaptureStatus,
     NDISenderThread::TallyCallback onTally)
 {
     if (isCapturing) return;
-    queue = std::make_unique<ThreadSafeQueue<PacketPtr>>();
+    queue = std::make_unique<ThreadSafeQueue<VideoFrame>>();
     senderThread = std::make_unique<NDISenderThread>(name, queue.get(), fps, std::move(onSenderFailed),
         std::move(onTally));
     captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get(), fps,
