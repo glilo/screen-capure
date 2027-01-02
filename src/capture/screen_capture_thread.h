@@ -1,11 +1,6 @@
 #include <QThread>
 #include <QDebug>
-extern "C" {
-#include <libavformat/avformat.h>
-#include <libavcodec/avcodec.h>
-#include <libavutil/avutil.h>
-#include <libavdevice/avdevice.h>
-}
+#include "capture/gdi_capturer.h"
 #include "common/thread_safe_queue.h"
 #include "common/video_frame.h"
 #include "common/capture_state.h"
@@ -21,18 +16,13 @@ public:
     using StatusCallback = std::function<void(const CaptureStatus& status)>;
 
 private:
-    std::string videoSize;
-    std::string offset_x;
-    std::string offset_y;
+    GdiCapturer capturer;               // solo lo usa este hilo
     std::atomic<bool> capturing;
-    AVFormatContext* formatContext = nullptr;
     ThreadSafeQueue<VideoFrame>* queue;
-    int fps;
     StatusCallback onStatus;
 
     CaptureStatus status{ CaptureState::Connecting };   // solo lo usa este hilo
 
-    bool openCapture();
     void setState(CaptureState state, CaptureError error = CaptureError::None);
 
 

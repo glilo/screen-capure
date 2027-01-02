@@ -109,6 +109,7 @@
     <ClCompile Include="src\ndi\NDISenderThread.cpp" />
     <ClCompile Include="src\ndi\NDISource.cpp" />
     <ClCompile Include="src\screen\Screen.cpp" />
+    <ClCompile Include="src\capture\gdi_capturer.cpp" />
     <ClCompile Include="src\capture\screen_capture_thread.cpp" />
     <ClCompile Include="src\screen\screen_controller.cpp" />
     <ClCompile Include="src\screen\screen_detector\screen_detector_windows.cpp" />
@@ -126,6 +127,7 @@
     <ClInclude Include="src\ndi\NDISenderThread.h" />
     <ClInclude Include="src\ndi\NDISource.h" />
     <ClInclude Include="src\common\capture_state.h" />
+    <ClInclude Include="src\capture\gdi_capturer.h" />
     <ClInclude Include="src\common\packet_ptr.h" />
     <ClInclude Include="src\common\tally.h" />
     <ClInclude Include="src\common\video_frame.h" />

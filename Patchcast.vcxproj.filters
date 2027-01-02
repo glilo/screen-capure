@@ -76,6 +76,9 @@
     <ClCompile Include="src\screen\screen_detector\screen_detector_windows.cpp">
       <Filter>screen\screen_detector</Filter>
     </ClCompile>
+    <ClCompile Include="src\capture\gdi_capturer.cpp">
+      <Filter>capture</Filter>
+    </ClCompile>
     <ClCompile Include="src\capture\screen_capture_thread.cpp">
       <Filter>capture</Filter>
     </ClCompile>
@@ -128,6 +131,9 @@
     </ClInclude>
     <ClInclude Include="src\common\capture_state.h">
       <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\capture\gdi_capturer.h">
+      <Filter>capture</Filter>
     </ClInclude>
     <ClInclude Include="src\common\packet_ptr.h">
       <Filter>common</Filter>
