@@ -63,7 +63,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
   </PropertyGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+  <ItemDefinitionGroup>
     <ClCompile>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)src\;$(SolutionDir)deps\ffmpeg-7.1\include\;$(SolutionDir)deps\ndi\include\</AdditionalIncludeDirectories>
@@ -71,7 +71,6 @@
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
     <Link>
-      <AdditionalLibraryDirectories>$(SolutionDir)deps\ffmpeg-7.1\lib\$(PlataformShortName)\;$(SolutionDir)deps\ndi\lib\$(PlataformShortName)\</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(SolutionDir)deps\ffmpeg-7.1\lib\avcodec.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avdevice.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avfilter.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avformat.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\avutil.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swresample.lib;$(SolutionDir)deps\ffmpeg-7.1\lib\swscale.lib;$(SolutionDir)deps\ndi\lib\x64\Processing.NDI.Lib.x64.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
@@ -146,4 +145,12 @@
   </ImportGroup>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <!-- Las DLL de FFmpeg y NDI junto al .exe, para que arranque desde su carpeta -->
+  <Target Name="CopyRuntimeDlls" AfterTargets="Build">
+    <ItemGroup>
+      <RuntimeDll Include="$(SolutionDir)deps\ffmpeg-7.1\bin\*.dll" />
+      <RuntimeDll Include="$(SolutionDir)bin\Processing.NDI.Lib.x64.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RuntimeDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

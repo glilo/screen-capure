@@ -67,3 +67,4 @@ deps/
 share_screen/x64/Debug/
 Patchcast/
 /x64/
+/dist/
