@@ -3,7 +3,7 @@
 
 #include <string>
 #include <memory>
-#include "capture/screen_capture_thread.h"
+#include "capture/capture_thread.h"
 #include "common/thread_safe_queue.h"
 #include "common/video_frame.h"
 #include "ndi/NDISenderThread.h"
@@ -20,7 +20,7 @@ private:
     std::string xPos;           // posición x de la pantalla
     std::string yPos;           // posición y de la pantalla
     std::unique_ptr<ThreadSafeQueue<VideoFrame>> queue;
-    std::unique_ptr<ScreenCaptureThread> captureThread;
+    std::unique_ptr<CaptureThread> captureThread;
     std::unique_ptr<NDISenderThread> senderThread;
     int fps = 25;
 
@@ -48,7 +48,7 @@ public:
     void setName(const std::string& newName);
 
     // Los avisos llegan desde los hilos de captura y envio, no desde el principal
-    void startCapture(ScreenCaptureThread::StatusCallback onCaptureStatus,
+    void startCapture(CaptureThread::StatusCallback onCaptureStatus,
         NDISenderThread::FailedCallback onSenderFailed,
         NDISenderThread::TallyCallback onTally);
     void stopCapture();

@@ -1,4 +1,5 @@
 #include "screen/Screen.h"
+#include "capture/capture_manager.h"
 #include <stdexcept>
 #ifdef _WIN32
 #include <windows.h>
@@ -48,7 +49,7 @@ void Screen::setName(const std::string& newName)
     name = newName;
 }
 
-void Screen::startCapture(ScreenCaptureThread::StatusCallback onCaptureStatus,
+void Screen::startCapture(CaptureThread::StatusCallback onCaptureStatus,
     NDISenderThread::FailedCallback onSenderFailed,
     NDISenderThread::TallyCallback onTally)
 {
@@ -56,8 +57,9 @@ void Screen::startCapture(ScreenCaptureThread::StatusCallback onCaptureStatus,
     queue = std::make_unique<ThreadSafeQueue<VideoFrame>>();
     senderThread = std::make_unique<NDISenderThread>(name, queue.get(), fps, std::move(onSenderFailed),
         std::move(onTally));
-    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get(), fps,
-        std::move(onCaptureStatus));
+    captureThread = std::make_unique<CaptureThread>(
+        CaptureManager::createScreenCapturer(resolution, xPos, yPos, fps),
+        queue.get(), std::move(onCaptureStatus));
     captureThread->start();
     senderThread->start();
     isCapturing = true;

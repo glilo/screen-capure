@@ -1,12 +1,11 @@
 #pragma once
 #include <string>
-#include "common/video_frame.h"
+#include "capture/capturer.h"
 
 struct AVFormatContext;    // de FFmpeg: solo lo conoce el .cpp
 
 // Captura una zona del escritorio de Windows con GDI (gdigrab de FFmpeg).
-// Entrega los frames ya normalizados. No reintenta: solo dice si ha fallado.
-class GdiCapturer {
+class GdiCapturer : public Capturer {
 private:
     std::string videoSize;
     std::string offsetX;
@@ -17,11 +16,11 @@ private:
 public:
     GdiCapturer(const std::string& videoSize, const std::string& offsetX,
         const std::string& offsetY, int fps);
-    ~GdiCapturer();
+    ~GdiCapturer() override;
     GdiCapturer(const GdiCapturer&) = delete;
     GdiCapturer& operator=(const GdiCapturer&) = delete;
 
-    bool open();
-    bool readFrame(VideoFrame& frame);    // espera al siguiente frame; false si falla
-    void close();
+    bool open() override;
+    bool readFrame(VideoFrame& frame) override;
+    void close() override;
 };

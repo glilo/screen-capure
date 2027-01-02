@@ -1,4 +1,4 @@
-#include "capture/screen_capture_thread.h"
+#include "capture/capture_thread.h"
 #include <chrono>
 
 using Clock = std::chrono::steady_clock;
@@ -7,27 +7,26 @@ using Clock = std::chrono::steady_clock;
 static constexpr std::chrono::seconds ERROR_AFTER(3);
 
 
-ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,
-    const std::string offset_x, const std::string offset_y, ThreadSafeQueue<VideoFrame>* queue, int fps,
+CaptureThread::CaptureThread(std::unique_ptr<Capturer> capturer, ThreadSafeQueue<VideoFrame>* queue,
     StatusCallback onStatus, QObject* parent)
-    : QThread(parent), capturer(videoSize, offset_x, offset_y, fps), queue(queue), onStatus(std::move(onStatus)), capturing(true) {}
+    : QThread(parent), capturer(std::move(capturer)), queue(queue), onStatus(std::move(onStatus)), capturing(true) {}
 
 // Avisa solo cuando el estado cambia, no en cada frame
-void ScreenCaptureThread::setState(CaptureState state, CaptureError error) {
+void CaptureThread::setState(CaptureState state, CaptureError error) {
     if (state == status.state) return;
     status.state = state;
     status.error = error;
     if (onStatus) onStatus(status);
 }
 
-void ScreenCaptureThread::run() {
+void CaptureThread::run() {
     auto lastFrame = Clock::now();       // cuando llego el ultimo frame
 
     while (capturing) {                  // bucle de fuera: (re)conectar
-        if (capturer.open()) {
+        if (capturer->open()) {
             while (capturing) {          // bucle de dentro: capturar
                 VideoFrame frame;
-                if (!capturer.readFrame(frame)) {
+                if (!capturer->readFrame(frame)) {
                     qDebug() << "Error capturando frame, se reintentara.";
                     break;               // sale solo del bucle de dentro
                 }
@@ -35,7 +34,7 @@ void ScreenCaptureThread::run() {
                 lastFrame = Clock::now();
                 setState(CaptureState::Streaming);
             }
-            capturer.close();
+            capturer->close();
         }
         if (!capturing) break;
 
@@ -47,6 +46,6 @@ void ScreenCaptureThread::run() {
     }
 }
 
-void ScreenCaptureThread::stopCapture() {
+void CaptureThread::stopCapture() {
     capturing = false;
 }

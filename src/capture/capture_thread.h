@@ -1,14 +1,17 @@
+#pragma once
 #include <QThread>
 #include <QDebug>
-#include "capture/gdi_capturer.h"
+#include "capture/capturer.h"
 #include "common/thread_safe_queue.h"
 #include "common/video_frame.h"
 #include "common/capture_state.h"
 #include <atomic>
 #include <functional>
+#include <memory>
 
-
-class ScreenCaptureThread : public QThread {
+// Pide frames a un capturador y los mete en la cola. Si falla, reintenta y avisa.
+// No sabe de donde viene la imagen.
+class CaptureThread : public QThread {
     Q_OBJECT
 
 public:
@@ -16,7 +19,7 @@ public:
     using StatusCallback = std::function<void(const CaptureStatus& status)>;
 
 private:
-    GdiCapturer capturer;               // solo lo usa este hilo
+    std::unique_ptr<Capturer> capturer; // solo lo usa este hilo
     std::atomic<bool> capturing;
     ThreadSafeQueue<VideoFrame>* queue;
     StatusCallback onStatus;
@@ -27,9 +30,7 @@ private:
 
 
 public:
-    explicit ScreenCaptureThread(const std::string videoSize,
-        const std::string offset_x, const std::string offset_y, 
-        ThreadSafeQueue<VideoFrame>* queue, int fps,
+    explicit CaptureThread(std::unique_ptr<Capturer> capturer, ThreadSafeQueue<VideoFrame>* queue,
         StatusCallback onStatus, QObject* parent = nullptr);
     void stopCapture();
     void run() override;
