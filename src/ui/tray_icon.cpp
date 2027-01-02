@@ -5,16 +5,16 @@
 #include <algorithm>
 #include "ui/state_look.h"
 
-static const char* APP_ICON = ":/share_screen/resource/img/image.ico";
+static const char* TRAY_ICON = ":/img/tray.ico";
 static constexpr int MAX_TOOLTIP = 127;   // limite de Windows
 
-// El icono de la app con una bolita grande en la esquina
-static QIcon appIconWithState(CaptureState state) {
+// El icono de la bandeja con una bolita grande en la esquina
+static QIcon trayIconWithState(CaptureState state) {
     QPixmap pixmap(64, 64);
     pixmap.fill(Qt::transparent);
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::SmoothPixmapTransform);
-    painter.drawPixmap(QRect(0, 0, 64, 64), QIcon(APP_ICON).pixmap(64, 64));
+    painter.drawPixmap(QRect(0, 0, 64, 64), QIcon(TRAY_ICON).pixmap(64, 64));
     painter.setPen(QPen(Qt::white, 4));   // borde, para que destaque sobre el icono
     drawStateDot(painter, QRect(28, 28, 33, 33), state);
     painter.end();
@@ -43,9 +43,9 @@ static QString tooltipText(const QStringList& names, const std::vector<CaptureSt
 }
 
 TrayIcon::TrayIcon(QMenu* menu) {
-    if (QIcon(APP_ICON).isNull()) qWarning("No se pudo cargar el icono de la bandeja.");
+    if (QIcon(TRAY_ICON).isNull()) qWarning("No se pudo cargar el icono de la bandeja.");
 
-    setIcon(appIconWithState(CaptureState::Stopped));
+    setIcon(trayIconWithState(CaptureState::Stopped));
     setContextMenu(menu);
     show();
 }
@@ -57,6 +57,6 @@ void TrayIcon::updateStatus(const ScreenController& controller) {
         names << QString::fromStdString(screen.getName());
         states.push_back(controller.getStatus(screen.getId()).state);
     }
-    setIcon(appIconWithState(controller.getOverallState()));
+    setIcon(trayIconWithState(controller.getOverallState()));
     setToolTip(tooltipText(names, states));
 }

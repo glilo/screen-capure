@@ -1,4 +1,3 @@
-#include "ui/share_screen.h"
 #include <QtWidgets/QApplication>
 #include <QSystemTrayIcon>
 #include <QMenu>

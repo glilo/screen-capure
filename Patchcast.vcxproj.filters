@@ -41,9 +41,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <QtRcc Include="src\ui\share_screen.qrc">
-      <Filter>ui</Filter>
+    <QtRcc Include="resource\resources.qrc">
+      <Filter>Resource Files</Filter>
     </QtRcc>
+    <ResourceCompile Include="resource\patchcast.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -57,9 +60,6 @@
     </ClCompile>
     <ClCompile Include="src\screen\screen_manager.cpp">
       <Filter>screen</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ui\share_screen.cpp">
-      <Filter>ui</Filter>
     </ClCompile>
     <ClCompile Include="src\ui\source_menu.cpp">
       <Filter>ui</Filter>
@@ -137,14 +137,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="src\ui\share_screen.ui">
-      <Filter>ui</Filter>
-    </QtUic>
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="src\ui\share_screen.h">
-      <Filter>ui</Filter>
-    </QtMoc>
     <QtMoc Include="src\ui\tray_menu.h">
       <Filter>ui</Filter>
     </QtMoc>
