@@ -144,8 +144,8 @@
     <ClInclude Include="src\capture\gdi_capturer.h">
       <Filter>capture</Filter>
     </ClInclude>
-    <ClInclude Include="src\common\packet_ptr.h">
-      <Filter>common</Filter>
+    <ClInclude Include="src\capture\packet_ptr.h">
+      <Filter>capture</Filter>
     </ClInclude>
     <ClInclude Include="src\common\tally.h">
       <Filter>common</Filter>

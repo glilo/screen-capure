@@ -1,5 +1,5 @@
 #include "capture/gdi_capturer.h"
-#include "common/packet_ptr.h"
+#include "capture/packet_ptr.h"
 #include <QDebug>
 #include <cstdlib>
 #include <windows.h>

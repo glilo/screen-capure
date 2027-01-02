@@ -131,7 +131,7 @@
     <ClInclude Include="src\capture\capture_manager.h" />
     <ClInclude Include="src\capture\capturer.h" />
     <ClInclude Include="src\capture\gdi_capturer.h" />
-    <ClInclude Include="src\common\packet_ptr.h" />
+    <ClInclude Include="src\capture\packet_ptr.h" />
     <ClInclude Include="src\common\tally.h" />
     <ClInclude Include="src\common\video_frame.h" />
     <ClInclude Include="src\screen\Screen.h" />
