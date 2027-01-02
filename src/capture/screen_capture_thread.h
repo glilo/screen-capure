@@ -8,6 +8,7 @@ extern "C" {
 }
 #include "common/thread_safe_queue.h"
 #include "common/packet_ptr.h"
+#include "common/capture_state.h"
 #include <atomic>
 
 
@@ -22,14 +23,19 @@ private:
     AVFormatContext* formatContext = nullptr;
     ThreadSafeQueue<PacketPtr>* queue;
     int fps;
+    CaptureStateCallback onState;
+
+    CaptureState state = CaptureState::Connecting;   // solo lo usa este hilo
 
     bool openCapture();
+    void setState(CaptureState newState, const std::string& message);
 
 
 public:
     explicit ScreenCaptureThread(const std::string videoSize,
         const std::string offset_x, const std::string offset_y, 
-        ThreadSafeQueue<PacketPtr>* queue, int fps, QObject* parent = nullptr);
+        ThreadSafeQueue<PacketPtr>* queue, int fps,
+        CaptureStateCallback onState, QObject* parent = nullptr);
     void stopCapture();
     void run() override;
 

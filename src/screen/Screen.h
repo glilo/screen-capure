@@ -6,6 +6,7 @@
 #include "capture/screen_capture_thread.h"
 #include "common/thread_safe_queue.h"
 #include "common/packet_ptr.h"
+#include "common/capture_state.h"
 #include "ndi/NDISenderThread.h"
 
 
@@ -47,7 +48,8 @@ public:
     //Setters
     void setName(const std::string& newName);
 
-    void startCapture();
+    // Los avisos llegan desde los hilos de captura y envio, no desde el principal
+    void startCapture(CaptureStateCallback onCaptureState, SenderFailedCallback onSenderFailed);
     void stopCapture();
 
 };

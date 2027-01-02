@@ -48,12 +48,13 @@ void Screen::setName(const std::string& newName)
     name = newName;
 }
 
-void Screen::startCapture()
+void Screen::startCapture(CaptureStateCallback onCaptureState, SenderFailedCallback onSenderFailed)
 {
     if (isCapturing) return;
     queue = std::make_unique<ThreadSafeQueue<PacketPtr>>();
-    senderThread = std::make_unique<NDISenderThread>(name, queue.get(), fps);
-    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get(), fps);
+    senderThread = std::make_unique<NDISenderThread>(name, queue.get(), fps, std::move(onSenderFailed));
+    captureThread = std::make_unique<ScreenCaptureThread>(resolution, xPos, yPos, queue.get(), fps,
+        std::move(onCaptureState));
     captureThread->start();
     senderThread->start();
     isCapturing = true;

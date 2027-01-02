@@ -124,6 +124,7 @@
     <ClInclude Include="src\ndi\NDIController.h" />
     <ClInclude Include="src\ndi\NDISenderThread.h" />
     <ClInclude Include="src\ndi\NDISource.h" />
+    <ClInclude Include="src\common\capture_state.h" />
     <ClInclude Include="src\common\packet_ptr.h" />
     <ClInclude Include="src\screen\Screen.h" />
     <ClInclude Include="src\common\thread_safe_queue.h" />
