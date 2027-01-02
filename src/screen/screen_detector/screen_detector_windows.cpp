@@ -5,10 +5,10 @@
 #include <regstr.h>
 #pragma comment(lib, "Setupapi.lib")
 #endif
-#include "../screen.h"
+#include "screen/Screen.h"
 #include <vector>
 #include <QDebug>
-#include "screen_detector.h"
+#include "screen/screen_detector/screen_detector.h"
 
 static std::string wideCharToString(const WCHAR* wideCharStr) {
     std::wstring ws(wideCharStr);

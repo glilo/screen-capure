@@ -1,7 +1,7 @@
 #pragma once
-#include "screen.h"
+#include "screen/Screen.h"
 #include <vector>
-#include "screen_manager.h"
+#include "screen/screen_manager.h"
 
 
 

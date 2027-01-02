@@ -3,10 +3,10 @@
 
 #include <string>
 #include <memory>
-#include "./screen_capture_thread.h"
-#include "./thread_safe_queue.h"
-#include "./packet_ptr.h"
-#include "./NDISenderThread.h"
+#include "capture/screen_capture_thread.h"
+#include "common/thread_safe_queue.h"
+#include "common/packet_ptr.h"
+#include "ndi/NDISenderThread.h"
 
 
 

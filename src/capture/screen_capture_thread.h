@@ -6,8 +6,8 @@ extern "C" {
 #include <libavutil/avutil.h>
 #include <libavdevice/avdevice.h>
 }
-#include "src/thread_safe_queue.h"
-#include "./packet_ptr.h"
+#include "common/thread_safe_queue.h"
+#include "common/packet_ptr.h"
 #include <atomic>
 
 

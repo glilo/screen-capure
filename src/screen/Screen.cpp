@@ -1,4 +1,4 @@
-#include "screen.h"
+#include "screen/Screen.h"
 #include <stdexcept>
 #ifdef _WIN32
 #include <windows.h>

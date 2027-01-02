@@ -21,10 +21,28 @@
       <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
       <Extensions>ts</Extensions>
     </Filter>
+    <Filter Include="ui">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="screen">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="screen\screen_detector">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="capture">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ndi">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{5b0e7c10-3f52-4d1e-9a77-0c6d2e8f41a6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <QtRcc Include="src\share_screen.qrc">
-      <Filter>Resource Files</Filter>
+    <QtRcc Include="src\ui\share_screen.qrc">
+      <Filter>ui</Filter>
     </QtRcc>
   </ItemGroup>
   <ItemGroup>
@@ -34,83 +52,83 @@
     <ClCompile Include="src\app_controller.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Screen.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\screen\Screen.cpp">
+      <Filter>screen</Filter>
     </ClCompile>
-    <ClCompile Include="src\screen_manager.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\screen\screen_manager.cpp">
+      <Filter>screen</Filter>
     </ClCompile>
-    <ClCompile Include="src\share_screen.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\ui\share_screen.cpp">
+      <Filter>ui</Filter>
     </ClCompile>
-    <ClCompile Include="src\tray_menu.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\ui\tray_menu.cpp">
+      <Filter>ui</Filter>
     </ClCompile>
-    <ClCompile Include="src\screen_detector\screen_detector_windows.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\screen\screen_detector\screen_detector_windows.cpp">
+      <Filter>screen\screen_detector</Filter>
     </ClCompile>
-    <ClCompile Include="src\screen_capture_thread.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\capture\screen_capture_thread.cpp">
+      <Filter>capture</Filter>
     </ClCompile>
-    <ClCompile Include="src\screen_controller.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\screen\screen_controller.cpp">
+      <Filter>screen</Filter>
     </ClCompile>
-    <ClCompile Include="src\NDIController.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\ndi\NDIController.cpp">
+      <Filter>ndi</Filter>
     </ClCompile>
-    <ClCompile Include="src\NDISource.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\ndi\NDISource.cpp">
+      <Filter>ndi</Filter>
     </ClCompile>
-    <ClCompile Include="src\NDISenderThread.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="src\ndi\NDISenderThread.cpp">
+      <Filter>ndi</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\app_controller.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\Screen.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\screen\Screen.h">
+      <Filter>screen</Filter>
     </ClInclude>
-    <ClInclude Include="src\screen_manager.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\screen\screen_manager.h">
+      <Filter>screen</Filter>
     </ClInclude>
-    <ClInclude Include="src\screen_detector\screen_detector.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\screen\screen_detector\screen_detector.h">
+      <Filter>screen\screen_detector</Filter>
     </ClInclude>
-    <ClInclude Include="src\screen_controller.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\screen\screen_controller.h">
+      <Filter>screen</Filter>
     </ClInclude>
-    <ClInclude Include="src\NDIController.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\ndi\NDIController.h">
+      <Filter>ndi</Filter>
     </ClInclude>
-    <ClInclude Include="src\NDISource.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\ndi\NDISource.h">
+      <Filter>ndi</Filter>
     </ClInclude>
-    <ClInclude Include="src\thread_safe_queue.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\common\thread_safe_queue.h">
+      <Filter>common</Filter>
     </ClInclude>
-    <ClInclude Include="src\packet_ptr.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\common\packet_ptr.h">
+      <Filter>common</Filter>
     </ClInclude>
-    <ClInclude Include="src\NDISenderThread.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="src\ndi\NDISenderThread.h">
+      <Filter>ndi</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="src\share_screen.ui">
-      <Filter>Form Files</Filter>
+    <QtUic Include="src\ui\share_screen.ui">
+      <Filter>ui</Filter>
     </QtUic>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="src\share_screen.h">
-      <Filter>Header Files</Filter>
+    <QtMoc Include="src\ui\share_screen.h">
+      <Filter>ui</Filter>
     </QtMoc>
-    <QtMoc Include="src\tray_menu.h">
-      <Filter>Header Files</Filter>
+    <QtMoc Include="src\ui\tray_menu.h">
+      <Filter>ui</Filter>
     </QtMoc>
-    <QtMoc Include="src\screen_capture_thread.h">
-      <Filter>Header Files</Filter>
+    <QtMoc Include="src\capture\screen_capture_thread.h">
+      <Filter>capture</Filter>
     </QtMoc>
   </ItemGroup>
 </Project>

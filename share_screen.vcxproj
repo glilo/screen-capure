@@ -66,7 +66,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)deps\ffmpeg-7.1\include\;$(SolutionDir)deps\ndi\include\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src\;$(SolutionDir)deps\ffmpeg-7.1\include\;$(SolutionDir)deps\ndi\include\</AdditionalIncludeDirectories>
       <CompileAsWinRT>false</CompileAsWinRT>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
     </ClCompile>
@@ -106,33 +106,33 @@
   <ItemGroup>
     <ClCompile Include="src\app_controller.cpp" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\NDIController.cpp" />
-    <ClCompile Include="src\NDISenderThread.cpp" />
-    <ClCompile Include="src\NDISource.cpp" />
-    <ClCompile Include="src\Screen.cpp" />
-    <ClCompile Include="src\screen_capture_thread.cpp" />
-    <ClCompile Include="src\screen_controller.cpp" />
-    <ClCompile Include="src\screen_detector\screen_detector_windows.cpp" />
-    <ClCompile Include="src\screen_manager.cpp" />
-    <ClCompile Include="src\share_screen.cpp" />
-    <ClCompile Include="src\tray_menu.cpp" />
-    <QtRcc Include="src\share_screen.qrc" />
-    <QtUic Include="src\share_screen.ui" />
+    <ClCompile Include="src\ndi\NDIController.cpp" />
+    <ClCompile Include="src\ndi\NDISenderThread.cpp" />
+    <ClCompile Include="src\ndi\NDISource.cpp" />
+    <ClCompile Include="src\screen\Screen.cpp" />
+    <ClCompile Include="src\capture\screen_capture_thread.cpp" />
+    <ClCompile Include="src\screen\screen_controller.cpp" />
+    <ClCompile Include="src\screen\screen_detector\screen_detector_windows.cpp" />
+    <ClCompile Include="src\screen\screen_manager.cpp" />
+    <ClCompile Include="src\ui\share_screen.cpp" />
+    <ClCompile Include="src\ui\tray_menu.cpp" />
+    <QtRcc Include="src\ui\share_screen.qrc" />
+    <QtUic Include="src\ui\share_screen.ui" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\app_controller.h" />
-    <ClInclude Include="src\NDIController.h" />
-    <ClInclude Include="src\NDISenderThread.h" />
-    <ClInclude Include="src\NDISource.h" />
-    <ClInclude Include="src\packet_ptr.h" />
-    <ClInclude Include="src\Screen.h" />
-    <ClInclude Include="src\thread_safe_queue.h" />
-    <QtMoc Include="src\screen_capture_thread.h" />
-    <ClInclude Include="src\screen_controller.h" />
-    <ClInclude Include="src\screen_detector\screen_detector.h" />
-    <ClInclude Include="src\screen_manager.h" />
-    <QtMoc Include="src\share_screen.h" />
-    <QtMoc Include="src\tray_menu.h" />
+    <ClInclude Include="src\ndi\NDIController.h" />
+    <ClInclude Include="src\ndi\NDISenderThread.h" />
+    <ClInclude Include="src\ndi\NDISource.h" />
+    <ClInclude Include="src\common\packet_ptr.h" />
+    <ClInclude Include="src\screen\Screen.h" />
+    <ClInclude Include="src\common\thread_safe_queue.h" />
+    <QtMoc Include="src\capture\screen_capture_thread.h" />
+    <ClInclude Include="src\screen\screen_controller.h" />
+    <ClInclude Include="src\screen\screen_detector\screen_detector.h" />
+    <ClInclude Include="src\screen\screen_manager.h" />
+    <QtMoc Include="src\ui\share_screen.h" />
+    <QtMoc Include="src\ui\tray_menu.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

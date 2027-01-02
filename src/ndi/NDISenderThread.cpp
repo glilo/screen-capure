@@ -1,4 +1,4 @@
-#include "NDISenderThread.h"
+#include "ndi/NDISenderThread.h"
 #include <QDebug>
 #include <cstdlib>
 #include <windows.h>

@@ -1,7 +1,7 @@
 #ifndef SCREEN_MANAGER_H
 #define SCREEN_MANAGER_H
 
-#include "screen.h"
+#include "screen/Screen.h"
 #include <vector>
 
 extern "C" {

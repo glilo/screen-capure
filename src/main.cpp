@@ -1,4 +1,4 @@
-#include "share_screen.h"
+#include "ui/share_screen.h"
 #include <QtWidgets/QApplication>
 #include <QSystemTrayIcon>
 #include <QMenu>
@@ -7,7 +7,7 @@
 #include <QMessageBox>
 
 
-#include "screen_manager.h"
+#include "screen/screen_manager.h"
 #include <QDebug>
 #include "app_controller.h"
 

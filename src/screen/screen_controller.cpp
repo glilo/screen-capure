@@ -1,4 +1,4 @@
-#include "screen_controller.h"
+#include "screen/screen_controller.h"
 
 ScreenController::ScreenController(QObject* parent)
 {

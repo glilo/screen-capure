@@ -9,7 +9,7 @@
 #include <Processing.NDI.Lib.h>
 
 #include <vector>
-#include "NDISource.h"
+#include "ndi/NDISource.h"
 
 
 

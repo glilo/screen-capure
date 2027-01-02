@@ -1,4 +1,4 @@
-#include "tray_menu.h"
+#include "ui/tray_menu.h"
 #include <QAction>
 #include <QApplication>
 #include <QDebug>

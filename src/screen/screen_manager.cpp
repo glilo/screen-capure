@@ -1,8 +1,8 @@
-#include "screen_manager.h"
+#include "screen/screen_manager.h"
 #include <stdexcept>
 #include <iostream>
 #include <QDebug>
-#include ".\screen_detector\screen_detector.h"
+#include "screen/screen_detector/screen_detector.h"
 
 // Método principal de detección de pantallas
 std::vector<Screen> ScreenManager::detectScreens() {

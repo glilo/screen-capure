@@ -1,7 +1,7 @@
-#include "NDIController.h"
+#include "ndi/NDIController.h"
 #include <iostream>
 #include <vector>
-#include "NDISource.h";
+#include "ndi/NDISource.h";
 
 
 NDIController::NDIController()

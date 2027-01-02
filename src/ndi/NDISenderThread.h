@@ -1,8 +1,8 @@
 #pragma once
 #include <QThread>
 #include <string>
-#include "./thread_safe_queue.h"
-#include "./packet_ptr.h"
+#include "common/thread_safe_queue.h"
+#include "common/packet_ptr.h"
 
 class NDISenderThread : public QThread {
 private:

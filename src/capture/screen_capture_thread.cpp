@@ -1,4 +1,4 @@
-#include "screen_capture_thread.h"
+#include "capture/screen_capture_thread.h"
 
 
 ScreenCaptureThread::ScreenCaptureThread(const std::string videoSize,

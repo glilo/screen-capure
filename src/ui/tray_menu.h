@@ -4,8 +4,8 @@
 #include <QSystemTrayIcon>
 #include <QMenu>
 #include <vector>
-#include "screen.h"
-#include "screen_controller.h"
+#include "screen/Screen.h"
+#include "screen/screen_controller.h"
 
 class TrayMenu : public QMenu {
     Q_OBJECT // Esta macro es esencial para señales, slots y el sistema de meta-objetos de Qt

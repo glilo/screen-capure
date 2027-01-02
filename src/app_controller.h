@@ -2,8 +2,8 @@
 #define APP_CONTROLLER_H
 
 #include <memory>
-#include "tray_menu.h"
-#include "screen_controller.h"
+#include "ui/tray_menu.h"
+#include "screen/screen_controller.h"
 
 
 class AppController {
